@@ -5,6 +5,7 @@ node_modules
 dist
 .wrangler
 tsconfig.tsbuildinfo
+servidor/entorno.d.ts
 
 # Capturas de revisión visual (npm run shot)
 capturas
@@ -23,3 +24,6 @@ Thumbs.db
 # Fuera de Git para no duplicar sus 42 MB de video, y fuera del escaneo de
 # Tailwind, que si no mete en el CSS clases que este sitio no usa.
 Portafolio/
+
+# Videos sin comprimir que pasa David (la versión ligera va en public/media)
+videos-originales/

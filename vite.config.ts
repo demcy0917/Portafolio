@@ -8,6 +8,8 @@ export default defineConfig({
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },
+  // El copiloto corre aparte en desarrollo: `npm run copiloto`.
+  server: { proxy: { "/api": "http://localhost:8790" } },
   build: {
     target: "es2022",
     // Three.js y compañía pesan ~1 MB y viven en su propio chunk gracias al

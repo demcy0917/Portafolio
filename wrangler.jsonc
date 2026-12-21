@@ -6,9 +6,31 @@
   "name": "portafolio",
   "compatibility_date": "2026-08-21",
 
-  // Sitio estático servido por un Worker: no hay código de servidor, solo la
-  // carpeta que produce `npm run build`.
-  //
+  // El sitio es la carpeta que produce `npm run build`. El único código de
+  // servidor es el copiloto (/api/copiloto).
+  "main": "./servidor/index.ts",
+
+  // La IA del copiloto es la de Cloudflare: no lleva llave, usa la cuenta donde está el sitio.
+  "ai": { "binding": "AI", "remote": true },
+
+  // Ajustes del copiloto. Cloudflare mide la IA en "neurons": regala 10,000 al día
+  // y cobra lo que pase de ahí. Cada modelo se usa mientras el gasto del día no pase de
+  // `hasta`, así que el último `hasta` es el tope: por debajo de 10,000 nunca cobra.
+  // `reserva` es lo máximo que puede gastar una pregunta con ese modelo.
+  "vars": {
+    "MODELOS": [
+      // El más inteligente. Responde primero.
+      { "id": "@cf/zai-org/glm-5.3", "hasta": 6000, "reserva": 800 },
+      // Gasta cuatro veces menos. Entra cuando el primero falla o se acaba su parte.
+      { "id": "@cf/deepseek-ai/deepseek-v4.1-flash-1214", "hasta": 9000, "reserva": 220 }
+    ],
+    "PREGUNTAS_POR_PERSONA": 20
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "CONTADOR", "class_name": "Contador" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Contador"] }],
+
   // Ojo: esto NO es un proyecto de Pages. Con `pages_build_output_dir` el
   // comando `wrangler deploy` falla pidiendo un entry-point, porque espera
   // `wrangler pages deploy`. El panel usa `npx wrangler deploy`, así que la
@@ -17,10 +39,12 @@
     "directory": "./dist",
     // El sitio es una sola página con anclas; cualquier ruta que no exista
     // devuelve el index en vez de un 404 seco.
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
   },
 
   "observability": {
-    "enabled": true
+    "enabled": true,
+    "traces": { "enabled": true }
   }
 }

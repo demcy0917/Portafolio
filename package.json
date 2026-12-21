@@ -5,11 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run tipos && tsc --noEmit && tsc -p servidor && vite build",
     "preview": "vite preview",
+    "tipos": "wrangler types servidor/entorno.d.ts --strict-vars=false",
+    "copiloto": "wrangler dev --port 8790",
     "deploy": "npm run build && wrangler deploy",
     "shot": "node scripts/shot.mjs ./capturas",
-    "iconos": "node scripts/gen-icons.mjs"
+    "iconos": "node scripts/gen-icons.mjs",
+    "planetas": "node scripts/hornear-planetas.mjs",
+    "cv": "node scripts/cv.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.8",
@@ -31,8 +35,10 @@
     "@vitejs/plugin-react": "^6.1.0",
     "playwright-core": "^1.62.1",
     "tailwindcss": "^4.3.3",
+    "topojson-client": "^3.1.0",
     "typescript": "^7.0.2",
     "vite": "^8.2.2",
+    "world-atlas": "^2.0.2",
     "wrangler": "^4.125.0"
   }
 }

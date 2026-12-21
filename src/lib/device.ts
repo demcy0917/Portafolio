@@ -30,7 +30,7 @@ export function soportaWebGL(): boolean {
   return cacheWebGL;
 }
 
-function calcularCalidad(): Calidad {
+export function calcularCalidad(): Calidad {
   if (typeof window === "undefined") return "ninguna";
   if (!soportaWebGL()) return "ninguna";
 
@@ -54,7 +54,7 @@ export function useCalidad(): Calidad {
 
 /** ¿El sistema pide reducir el movimiento? */
 export function usePrefiereQuieto(): boolean {
-  const [quieto, setQuieto] = useState(false);
+  const [quieto, setQuieto] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
