@@ -26,7 +26,8 @@ export type Planeta = {
   /** Cómo se hizo: qué se pidió, qué hizo la IA y qué decidió David. */
   bitacora: Paso[];
   imagen?: { src: string; alt: string };
-  video?: { src: string; poster: string; alt: string };
+  /** Clips cortos, cada uno con su título. Corren solos y sin sonido. */
+  clips?: { titulo: string; detalle: string; src: string; poster: string; alt: string }[];
   enlace?: { href: string; texto: string };
   /** Colores del panel: fondo, texto y botón. */
   papel: string;
@@ -134,9 +135,12 @@ export const PLANETAS: Planeta[] = [
     resumen:
       "Aplaudes y un domador le da un latigazo al cangrejo de Claude. Es un mod para Claude Code, con versión normal y versión chapina.",
     bitacora: [
-      { titulo: "Cómo funciona", texto: "El micrófono escucha los aplausos y cada uno dispara la animación dentro de la app." },
+      { titulo: "Cómo funciona", texto: "El micrófono escucha los aplausos y cada uno dispara la animación dentro de la app. Con /latigo se activa la versión normal y con /latigo-chapin, la chapina." },
     ],
-    video: { src: "/media/latigo/latigo.mp4", poster: "/media/latigo/latigo.webp", alt: "El domador le da un latigazo al cangrejo mientras Claude trabaja" },
+    clips: [
+      { titulo: "/latigo", detalle: "Versión normal", src: "/media/latigo/latigo-normal.mp4", poster: "/media/latigo/latigo-normal.webp", alt: "El domador grita «Faster!!!» y le da un latigazo al cangrejo mientras Claude trabaja" },
+      { titulo: "/latigo-chapin", detalle: "Versión chapina", src: "/media/latigo/latigo-chapin.mp4", poster: "/media/latigo/latigo-chapin.webp", alt: "El domador apura al cangrejo en chapín y le da un riatazo mientras Claude trabaja" },
+    ],
     papel: "#e6e1da",
     tinta: "#2b2622",
     acento: "#8a4b1f",

@@ -58,14 +58,19 @@ function Proyecto({ p, activo, video, alVideo }: { p: Planeta; activo: boolean; 
 /** Lo que se ve de cada proyecto: su imagen, su clip o la colección de videos. La usan el panel y la lista. */
 export function Previa({ p, activo, video, alVideo }: { p: Planeta; activo: boolean; video: number; alVideo: (i: number) => void }) {
   if (p.id === "jupiter") return <Videos activo={activo} video={video} alVideo={alVideo} />;
-  if (p.video) return activo ? <VideoCorto {...p.video} /> : null;
+  if (p.clips) return activo ? <Clips clips={p.clips} /> : null;
   return p.imagen ? <img className="panel-imagen" src={p.imagen.src} alt={p.imagen.alt} loading="lazy" /> : null;
 }
 
-/** Un clip corto que corre solo y sin sonido mientras está a la vista; el visitante decide si lo escucha. */
-function VideoCorto({ src, poster, alt }: NonNullable<Planeta["video"]>) {
+/** Clips cortos con su título. Solo uno suena a la vez. */
+function Clips({ clips }: { clips: NonNullable<Planeta["clips"]> }) {
+  const [suena, setSuena] = useState<string | null>(null);
+  return clips.map((c) => <Clip key={c.src} {...c} suena={suena === c.src} alSonar={(si) => setSuena(si ? c.src : null)} />);
+}
+
+/** Corre solo y sin sonido mientras está a la vista; el visitante decide si lo escucha. */
+function Clip({ titulo, detalle, src, poster, alt, suena, alSonar }: NonNullable<Planeta["clips"]>[number] & { suena: boolean; alSonar: (si: boolean) => void }) {
   const ref = useRef<HTMLVideoElement>(null);
-  const [mudo, setMudo] = useState(true);
   const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   useEffect(() => {
     if (quieto) return;
@@ -74,16 +79,20 @@ function VideoCorto({ src, poster, alt }: NonNullable<Planeta["video"]>) {
     ojo.observe(v);
     return () => ojo.disconnect();
   }, [quieto]);
+  useEffect(() => { if (!quieto) ref.current!.muted = !suena; }, [suena, quieto]);
   const sonar = () => {
     const v = ref.current!;
-    v.muted = !mudo;
-    if (mudo) { v.currentTime = 0; void v.play(); }
-    setMudo(!mudo);
+    // El sonido se activa dentro del clic: Safari no lo permite de otra forma.
+    v.muted = suena;
+    if (!suena) { v.currentTime = 0; void v.play(); }
+    alSonar(!suena);
   };
   return (
     <div className="corto">
-      <video ref={ref} className="panel-imagen" src={src} poster={poster} aria-label={alt} controls={quieto} preload="none" muted loop playsInline />
-      {!quieto && <button type="button" onClick={sonar}>{mudo ? "Escuchar los aplausos" : "Quitar el sonido"}</button>}
+      <h3>{titulo}</h3>
+      <p>{detalle}</p>
+      <video ref={ref} className="panel-imagen" src={src} poster={poster} width="1600" height="900" aria-label={alt} controls={quieto} preload="none" muted loop playsInline />
+      {!quieto && <button type="button" onClick={sonar} aria-label={`${suena ? "Quitar el sonido" : "Escuchar los aplausos"} de ${titulo}`}>{suena ? "Quitar el sonido" : "Escuchar los aplausos"}</button>}
     </div>
   );
 }

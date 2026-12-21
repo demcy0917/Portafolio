@@ -18,7 +18,7 @@ export function Lista({ sin3d = false }: { sin3d?: boolean }) {
       <h2>Proyectos</h2>
       <ol>
         {PLANETAS.map((p) => {
-          const foto = `/media/planetas/${p.id}.webp`, tiene = p.imagen || p.video || p.id === "jupiter";
+          const foto = `/media/planetas/${p.id}.webp`, tiene = p.imagen || p.clips || p.id === "jupiter";
           return (
             <li key={p.id} style={colores(p)}>
               <div className="lista-titulo">
