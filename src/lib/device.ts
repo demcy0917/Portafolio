@@ -1,4 +1,4 @@
-import { useEffect, useState, type RefObject } from "react";
+import { useEffect, useState } from "react";
 
 /**
  * Detección de capacidades del dispositivo.
@@ -45,13 +45,6 @@ export function calcularCalidad(): Calidad {
   return "alta";
 }
 
-/** Calidad de render decidida al montar. No cambia con el resize. */
-export function useCalidad(): Calidad {
-  const [calidad, setCalidad] = useState<Calidad>("ninguna");
-  useEffect(() => setCalidad(calcularCalidad()), []);
-  return calidad;
-}
-
 /** ¿El sistema pide reducir el movimiento? */
 export function usePrefiereQuieto(): boolean {
   const [quieto, setQuieto] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -65,42 +58,4 @@ export function usePrefiereQuieto(): boolean {
   }, []);
 
   return quieto;
-}
-
-/**
- * ¿El elemento está a la vista?
- *
- * Se usa para apagar el bucle de render 3D mientras el usuario lee las
- * secciones de abajo: sin esto el canvas sigue dibujando 60 veces por segundo
- * algo que nadie está mirando.
- */
-export function useEnVista<T extends Element>(ref: RefObject<T | null>, margen = "180px") {
-  const [enVista, setEnVista] = useState(true);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(([e]) => setEnVista(e.isIntersecting), {
-      rootMargin: margen,
-    });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [ref, margen]);
-
-  return enVista;
-}
-
-/** Ancho de viewport reactivo, con umbral. */
-export function useEsAngosto(umbral = 768): boolean {
-  const [angosto, setAngosto] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia(`(max-width: ${umbral - 1}px)`);
-    const alCambiar = () => setAngosto(mq.matches);
-    alCambiar();
-    mq.addEventListener("change", alCambiar);
-    return () => mq.removeEventListener("change", alCambiar);
-  }, [umbral]);
-
-  return angosto;
 }

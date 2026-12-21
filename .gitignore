@@ -7,9 +7,6 @@ dist
 tsconfig.tsbuildinfo
 servidor/entorno.d.ts
 
-# Capturas de revisión visual (npm run shot)
-capturas
-
 # Entorno y secretos
 .env
 .env.*

@@ -10,18 +10,11 @@
     "tipos": "wrangler types servidor/entorno.d.ts --strict-vars=false",
     "copiloto": "wrangler dev --port 8790",
     "deploy": "npm run build && wrangler deploy",
-    "shot": "node scripts/shot.mjs ./capturas",
-    "iconos": "node scripts/gen-icons.mjs",
     "planetas": "node scripts/hornear-planetas.mjs",
     "cv": "node scripts/cv.mjs"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.8",
-    "@react-three/fiber": "^9.7.0",
-    "@react-three/postprocessing": "^3.0.5",
     "framer-motion": "^13.1.1",
-    "lucide-react": "^1.33.0",
-    "postprocessing": "^6.39.4",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "three": "^0.185.1"
