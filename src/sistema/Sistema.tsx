@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Copiloto, type Respuesta } from "./Copiloto";
-import { PLANETAS, VIDEOS, WHATSAPP, type Id } from "./datos";
+import { DAVID, PLANETAS, VIDEOS, WHATSAPP, type Id } from "./datos";
 import type { Mundo } from "./Mundo";
 import { Panel, cortoDe, vecino } from "./Panel";
 
@@ -104,6 +104,7 @@ export default function Sistema({ destino, bajo, quieto, alFallar }: Props) {
       <header className="cabecera">
         <a href="#sol">David Melgar</a>
         <nav aria-label="Principal">
+          <a href={DAVID.cv.href} download={DAVID.cv.archivo} aria-label="Descargar CV"><span className="solo-ancho">Descargar CV</span><span className="solo-angosto">CV</span></a>
           <a href="#lista" aria-label="Ver como lista"><span className="solo-ancho">Ver como lista</span><span className="solo-angosto">Lista</span></a>
           <a className="cabecera-contacto" href={WHATSAPP} target="_blank" rel="noreferrer">Escríbeme</a>
         </nav>

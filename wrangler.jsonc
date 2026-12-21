@@ -7,7 +7,7 @@
   "compatibility_date": "2026-08-21",
 
   // El sitio es la carpeta que produce `npm run build`. El único código de
-  // servidor es el copiloto (/api/copiloto).
+  // servidor es el copiloto (/api/copiloto) y los videos, que se entregan por partes.
   "main": "./servidor/index.ts",
 
   // La IA del copiloto es la de Cloudflare: no lleva llave, usa la cuenta donde está el sitio.
@@ -37,10 +37,11 @@
   // configuración va en formato Workers.
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     // El sitio es una sola página con anclas; cualquier ruta que no exista
     // devuelve el index en vez de un 404 seco.
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/media/*.mp4"]
   },
 
   "observability": {

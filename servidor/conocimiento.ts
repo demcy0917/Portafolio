@@ -11,13 +11,15 @@ El sol abre el perfil de David.
 En el panel: las flechas de arriba van al lugar anterior o al siguiente, y "Ver todo el sistema" regresa.
 En Júpiter: cada pantalla que gira es un video. Toca una o elígela en la lista del panel.
 Sin 3D: "Ver como lista", arriba a la derecha ("Lista" en el celular), muestra todo en una página normal. Sirve si el equipo va lento.
+CV en PDF: "Descargar CV", arriba a la derecha ("CV" en el celular), o el botón "Descargar mi CV" en el perfil de David, al tocar el sol.
 Contacto: el botón "Escríbeme", arriba a la derecha, abre el WhatsApp de David.
 Este chat: escribes lo que buscas y la nave te lleva. En el celular se esconde mientras hay un panel abierto y vuelve con "Ver todo el sistema".
 Privacidad: el sitio no guarda lo que se escribe en este chat, solo cuenta cuántas preguntas hace cada conexión al día.
 Hecho con React, TypeScript, three.js y Cloudflare, con ayuda de Claude Code. El copiloto funciona con la IA de Cloudflare.`;
 
-/** Sale de cv/cv.html, que cualquiera puede descargar. */
+/** Sale de cv/cv.html, sin la dirección, el NIT, los teléfonos ni las referencias: eso solo va en el PDF. */
 export const CV = `Vive en Guatemala. Habla español (nativo) e inglés avanzado.
+En la universidad va en 7.º semestre, que es su 4.º año, en plan fin de semana.
 También estudió: Bachillerato con Orientación en Computación, CED, 2022 a 2023.
 También maneja: C# y .NET, Express, FastAPI, Prisma, MongoDB, SQL Server, Ollama, las API de Claude y de OpenAI, Active Directory y Excel avanzado.
 En soporte técnico administró servidores, usuarios y permisos en Active Directory, firewall y antivirus.

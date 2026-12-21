@@ -165,6 +165,13 @@
     .lista .videos ul { max-height: 17.5rem; }
   }
 
+  /* Celulares angostos: que el nombre y los tres enlaces quepan en una línea. */
+  @media (max-width: 374px) {
+    .cabecera a, .cabecera > a { font-size: 0.95rem; white-space: nowrap; }
+    .cabecera nav { gap: 0.6rem; }
+    .cabecera .cabecera-contacto { padding-inline: 0.75rem; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .sistema canvas, .portada, .panel, .panel[data-abierto="false"], .boton { transition: none; translate: none; }
   }

@@ -1,5 +1,6 @@
 import { enCrisis, limpiar, revisar, type Respuesta } from "./filtro";
 import { FORMATO, INSTRUCCIONES } from "./instrucciones";
+import { video } from "./video";
 
 export { Contador } from "./contador";
 
@@ -16,6 +17,7 @@ type Mensaje = { role: "system" | "user" | "assistant"; content: string };
 export default {
   async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
+    if (pathname.endsWith(".mp4")) return video(request, env);
     if (pathname !== "/api/copiloto") return error(404, "no-existe");
     if (request.method !== "POST") return error(405, "metodo");
     return responder(request, env, ctx);

@@ -3,14 +3,14 @@ import { chromium } from "playwright-core";
 
 const b = await chromium.launch({ channel: "chrome" });
 const p = await b.newPage();
-await p.goto(new URL("../cv/cv.html", import.meta.url).href, { waitUntil: "networkidle" });
-await p.evaluate(() => document.fonts.ready);
-const sobra = await p.evaluate(() => {
-  const hoja = document.querySelector(".hoja"), fin = hoja.lastElementChild.getBoundingClientRect().bottom;
-  return { libre: Math.round(hoja.getBoundingClientRect().bottom - fin), letra: document.fonts.check('16px "Bricolage Grotesque"') };
+await p.goto(new URL("../cv/cv.html", import.meta.url).href, { waitUntil: "load" });
+// Cada columna debe caber completa en la hoja, con un margen abajo.
+const libre = await p.evaluate(() => {
+  const hoja = document.querySelector(".hoja").getBoundingClientRect().bottom;
+  return [".lado", ".cuerpo"].map((c) => Math.round(hoja - document.querySelector(c).lastElementChild.getBoundingClientRect().bottom));
 });
-if (sobra.libre < 30) throw new Error(`El texto no cabe en una hoja: sobran ${30 - sobra.libre} px. Acorta algo en cv/cv.html.`);
-if (!sobra.letra) throw new Error("No cargó la letra; revisa la conexión a internet.");
+const falta = 26 - Math.min(...libre);
+if (falta > 0) throw new Error(`El texto no cabe en una hoja: sobran ${falta} px en la columna ${libre[0] < libre[1] ? "izquierda" : "derecha"}. Acorta algo en cv/cv.html.`);
 await p.pdf({ path: "public/cv.pdf", preferCSSPageSize: true, printBackground: true, tagged: true });
 await b.close();
-console.log(`public/cv.pdf listo. Espacio libre al final de la hoja: ${sobra.libre} px.`);
+console.log(`public/cv.pdf listo. Espacio libre abajo: ${libre[0]} px a la izquierda y ${libre[1]} px a la derecha.`);

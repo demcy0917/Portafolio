@@ -262,7 +262,7 @@ export type Video = {
 
 /** Las pantallas que giran alrededor de Júpiter; la primera es la que se ve al llegar. Imagen en /media/lunas/<slug>.webp */
 export const VIDEOS: Video[] = [
-  { slug: "bomba", titulo: "La bomba de agujero negro", segundos: 58, tema: "Historia y ciencia", reel: "Dg8Se6-hJyw" },
+  { slug: "bomba", titulo: "La bomba de agujero negro", segundos: 58, tema: "Historia y ciencia", video: "/media/shorts/bomba.mp4", reel: "Dg8Se6-hJyw" },
   { slug: "gatos", titulo: "Tu gato no es flojo: está ahorrando batería", segundos: 48, tema: "Historia y ciencia", video: "/media/shorts/gatos.mp4", reel: "Dg-yZNThlPh" },
   { slug: "voyager", titulo: "La nave que arreglaron a un día luz", segundos: 56, tema: "Historia y ciencia", reel: "Dg8utPQhGci" },
   { slug: "pisa", titulo: "Cómo enderezaron la Torre de Pisa quitándole tierra", segundos: 52, tema: "Historia y ciencia", reel: "Dg49F80BNoe" },

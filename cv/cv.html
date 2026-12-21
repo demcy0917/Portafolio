@@ -4,119 +4,162 @@
 <meta charset="utf-8">
 <title>CV de David Melgar, Full Stack Developer</title>
 <meta name="author" content="David Melgar">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=block" rel="stylesheet">
 <style>
-  /* Después de editar: npm run cv. No pongas aquí dirección, NIT ni teléfonos: el PDF es público. */
-  @page { size: 8.5in 11in; margin: 0; }
+  /* Después de editar: npm run cv. Lleva dirección, NIT, teléfono y referencias porque David lo pidió (21 dic 2026).
+     El PDF se descarga del sitio, así que al publicar cualquiera puede leer esos datos. */
+  @page { size: 210mm 297mm; margin: 0; }
   @page certificado { size: 11in 7.777in; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { color: #241a14; font: 400 9.6pt/1.39 "Bricolage Grotesque", sans-serif; -webkit-print-color-adjust: exact; }
-  a { color: inherit; text-decoration: none; }
-  .hoja { width: 8.5in; height: 11in; padding: 0.5in 0.62in 0; overflow: hidden; }
-  header { display: flex; justify-content: space-between; gap: 0.4in; }
-  header img { flex: none; width: 1.22in; height: 1.22in; border-radius: 50%; }
-  h1 { font-size: 27pt; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
-  .rol { margin-top: 5pt; color: #a83c08; font-size: 13.5pt; font-weight: 600; line-height: 1.2; }
-  .resumen { max-width: 5.3in; margin-top: 7pt; font-size: 10.4pt; text-wrap: pretty; }
-  .contacto { display: flex; flex-wrap: wrap; gap: 1pt 13pt; margin-top: 10pt; }
-  .contacto a { border-bottom: 0.6pt solid #c9a58f; }
-  section { display: grid; grid-template-columns: 1.22in 1fr; gap: 0 0.22in; margin-top: 8.5pt; padding-top: 7.5pt; border-top: 0.7pt solid #dccfc4; }
-  h2 { color: #a83c08; font-size: 11pt; font-weight: 650; line-height: 1.25; }
-  .items { display: grid; gap: 6.4pt; }
-  .cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
-  h3 { font-size: 10.6pt; font-weight: 650; line-height: 1.3; }
-  h3 span { font-weight: 400; }
-  .cab time, .cab a { flex: none; }
-  .cab a { border-bottom: 0.6pt solid #c9a58f; }
+  body { color: #000; font: 400 8.6pt/1.4 Arial, Helvetica, sans-serif; -webkit-print-color-adjust: exact; }
+  a { color: #1a56db; text-decoration: underline; text-underline-offset: 1.5pt; }
+  ul { list-style: none; }
   p { text-wrap: pretty; }
-  dl { display: grid; grid-template-columns: 1.05in 1fr; gap: 1.2pt 0.1in; }
-  dt { font-weight: 600; }
+  .hoja { display: grid; grid-template-columns: 2.9in 1fr; width: 210mm; height: 297mm; padding: 0.34in 0.32in 0.28in; overflow: hidden; }
+  .lado { padding-right: 0.22in; border-right: 0.8pt solid #bdbdbd; }
+  .cuerpo { padding-left: 0.24in; }
+
+  .foto { display: block; width: 1.95in; height: 1.95in; margin: 0 auto; border: 1pt solid #bdbdbd; border-radius: 50%; }
+  h1 { margin-top: 9pt; font-size: 21pt; line-height: 1.1; text-align: center; text-transform: uppercase; }
+  .rol { width: fit-content; margin: 7pt auto 0; padding: 3.2pt 9pt; border-radius: 3.5pt; background: #111; color: #fff; font-size: 7.8pt; font-weight: 700; line-height: 1.25; }
+  .resumen { margin-top: 9pt; }
+
+  h2 { padding-bottom: 3pt; border-bottom: 0.8pt solid #bdbdbd; line-height: 1.2; }
+  .lado h2 { margin-top: 15pt; font-size: 12.6pt; }
+  .cuerpo h2 { margin-top: 12.5pt; font-size: 14.5pt; }
+  .cuerpo section:first-child h2 { margin-top: 0; }
+
+  .datos { display: grid; gap: 4.2pt; margin-top: 7pt; }
+  .datos li { display: flex; align-items: center; gap: 6pt; line-height: 1.3; }
+  .datos svg { flex: none; width: 10.5pt; height: 10.5pt; }
+
+  /* Sin `position`: así el texto del PDF queda en orden de lectura para los filtros de reclutamiento. */
+  .bloque { display: grid; grid-template-columns: 10pt 1fr; column-gap: 5pt; margin-top: 7pt; }
+  .bloque > svg { grid-row: 1; width: 10pt; height: 10pt; margin-top: 0.6pt; }
+  .bloque > :not(svg) { grid-column: 2; }
+  h3 { font-size: 9.6pt; line-height: 1.3; }
+  .cuerpo h3 { font-size: 10.2pt; }
+  .detalle { font-style: italic; }
+  .detalle a { font-style: normal; }
+  .cuerpo .bloque { margin-top: 7pt; }
+  .cuerpo .detalle + p { margin-top: 1.4pt; }
+
+  .referencias { display: grid; gap: 6pt; margin-top: 7pt; }
+  .habilidades { display: grid; gap: 2.6pt; margin-top: 7pt; }
+  .portafolio { display: flex; align-items: center; gap: 6pt; margin-top: 6pt; }
+  .portafolio svg { width: 11pt; height: 11pt; }
+
   .certificado { page: certificado; break-before: page; width: 11in; height: 7.777in; }
   .certificado img { display: block; width: 100%; height: 100%; }
 </style>
 </head>
 <body>
-<main class="hoja">
-  <header>
-    <div>
-      <h1>David Melgar</h1>
-      <p class="rol">Full Stack Developer y AI Engineer</p>
-      <p class="resumen">Construyo sitios, bots y automatizaciones con inteligencia artificial, desde la base de datos hasta la interfaz. Trabajo como analista QA en un banco y curso el cuarto año de Ingeniería en Sistemas.</p>
-    </div>
-    <img src="foto.jpg" alt="Foto de David Melgar">
-  </header>
-  <p class="contacto">
-    <span>Guatemala</span>
-    <a href="mailto:davidmelgar28115@gmail.com">davidmelgar28115@gmail.com</a>
-    <a href="https://wa.me/message/F5XFOQ32KCI7O1">WhatsApp</a>
-    <a href="https://www.linkedin.com/in/david-melgar-833974337">linkedin.com/in/david-melgar-833974337</a>
-    <a href="https://github.com/demcy0917">github.com/demcy0917</a>
-    <a href="https://portafolio.davidmelgar28115.workers.dev">portafolio.davidmelgar28115.workers.dev</a>
-  </p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pin" viewBox="0 0 24 24"><path fill="#111" d="M12 1.5a8 8 0 0 0-8 8c0 5.7 8 13 8 13s8-7.3 8-13a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></symbol>
+  <symbol id="correo" viewBox="0 0 24 24"><path fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round" d="M2 4.5h20v15H2zM2 5l10 8.5L22 5"/></symbol>
+  <symbol id="linkedin" viewBox="0 0 24 24"><rect width="24" height="24" rx="3.5" fill="#0a66c2"/><path fill="#fff" d="M5.2 9.6h2.9V19H5.2zM6.65 5a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4ZM9.9 9.6h2.8v1.3c.5-.9 1.5-1.6 2.9-1.6 2.7 0 3.3 1.8 3.3 4.2V19H16v-4.9c0-1.2-.1-2.3-1.5-2.3s-1.7 1-1.7 2.2v5H9.9z"/></symbol>
+  <symbol id="telefono" viewBox="0 0 24 24"><path fill="none" stroke="#111" stroke-width="2.1" stroke-linejoin="round" d="M7.6 2.5 3.4 3.6C2.9 12.6 11.4 21.1 20.4 20.6l1.1-4.2-5-2.6-2.3 2.2a14 14 0 0 1-6.2-6.2l2.2-2.3z"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path fill="#111" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+  <symbol id="globo" viewBox="0 0 24 24"><g fill="none" stroke="#111" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></g></symbol>
+</svg>
 
-  <section>
-    <h2>Experiencia</h2>
-    <div class="items">
-      <article>
-        <div class="cab"><h3>Analista QA<span>, Banco BI</span></h3><time>Actualidad</time></div>
+<main class="hoja">
+  <div class="lado">
+    <img class="foto" src="foto.jpg" alt="Foto de David Melgar">
+    <h1>David Melgar</h1>
+    <p class="rol">FULL STACK DEVELOPER · AI ENGINEER</p>
+    <p class="resumen">Construyo sitios, bots y automatizaciones con inteligencia artificial, desde la base de datos hasta la interfaz. Trabajo como analista QA en un banco y curso el cuarto año de Ingeniería en Sistemas (UMG).</p>
+
+    <section>
+      <h2>Información de contacto</h2>
+      <ul class="datos">
+        <li><span><b>Nombre:</b> David Emanuel Melgar Cardona</span></li>
+        <li><span><b>Dirección:</b> Guatemala, Zona 2, San Angel III&nbsp;&amp;&nbsp;II</span></li>
+        <li><span><b>NIT:</b> 301528195</span></li>
+        <li><svg aria-hidden="true"><use href="#correo"/></svg>davidmelgar28115@gmail.com</li>
+        <li><svg aria-hidden="true"><use href="#linkedin"/></svg><a href="https://www.linkedin.com/in/david-melgar-833974337">linkedin.com/in/david-melgar-833974337</a></li>
+        <li><svg aria-hidden="true"><use href="#telefono"/></svg>+502 5874-4495</li>
+        <li><svg aria-hidden="true"><use href="#github"/></svg><a href="https://github.com/demcy0917">github.com/demcy0917</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Formación profesional</h2>
+      <div class="bloque"><svg aria-hidden="true"><use href="#pin"/></svg><h3>Universidad Mariano Gálvez / 2026</h3><p>Ing. Sistemas - 7.º semestre, plan fin de semana</p></div>
+      <div class="bloque"><svg aria-hidden="true"><use href="#pin"/></svg><h3>CED / 2022 - 2023</h3><p>Bachiller en Ciencias y Letras con Orientación en Computación</p></div>
+      <div class="bloque"><svg aria-hidden="true"><use href="#pin"/></svg><h3>Ingenio 360 / Abril 2026</h3><p>Fullstack Developer (Cert. ING-2026-0493)</p></div>
+    </section>
+
+    <section>
+      <h2>Idiomas</h2>
+      <ul class="datos"><li>Español - Nativo</li><li>Inglés - Avanzado</li></ul>
+    </section>
+
+    <section>
+      <h2>Referencias personales</h2>
+      <div class="referencias">
+        <div><h3>Lic. Fernando Josue de la Rosa</h3><p>+502 4618 6885</p></div>
+        <div><h3>Ing. Jose Pablo Diaz Meyer</h3><p>+502 5447 8827</p></div>
+        <div><h3>Ing. William Alfredo Rivera Gutierrez</h3><p>+502 5977 4285</p></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="cuerpo">
+    <section>
+      <h2>Experiencia de trabajo</h2>
+      <article class="bloque"><svg aria-hidden="true"><use href="#pin"/></svg>
+        <h3>Banco BI</h3><p class="detalle">Analista QA | Actualidad</p>
         <p>Trabajo en equipo con metodologías Scrum y cascada. Pruebas manuales y automatizadas: Selenium con Python para la web y Appium con Java para la app móvil.</p>
       </article>
-      <article>
-        <div class="cab"><h3>AI Engineer y Full Stack Developer<span>, por mi cuenta</span></h3><time>2025 - Actualidad</time></div>
+      <article class="bloque"><svg aria-hidden="true"><use href="#pin"/></svg>
+        <h3>Trabajo independiente</h3><p class="detalle">AI Engineer y Full Stack Developer | 2025 - Actualidad</p>
         <p>Sitios, chatbots y automatizaciones para negocios y proyectos propios. Integro las API de Claude y OpenAI y modelos locales con Ollama, y conecto procesos con n8n: webhooks, REST, lógica condicional y notificaciones. También creo contenido digital con IA y Blender.</p>
       </article>
-      <article>
-        <div class="cab"><h3>Soporte técnico<span>, ASEC - IGER</span></h3><time>2026</time></div>
+      <article class="bloque"><svg aria-hidden="true"><use href="#pin"/></svg>
+        <h3>ASEC - IGER</h3><p class="detalle">Soporte técnico | 2026</p>
         <p>Administración de servidores, usuarios y permisos en Active Directory, políticas de seguridad, hardware, firewall y antivirus. Mantenimiento de bases de datos y sistemas internos, con reportes en Excel.</p>
       </article>
-    </div>
-  </section>
+    </section>
 
-  <section>
-    <h2>Proyectos</h2>
-    <div class="items">
-      <article>
-        <div class="cab"><h3>Detalles Jutiapa<span>, cliente</span></h3><a href="https://floristeria-jutiapa.com">floristeria-jutiapa.com</a></div>
+    <section>
+      <h2>Proyectos</h2>
+      <article class="bloque"><svg aria-hidden="true"><use href="#pin"/></svg>
+        <h3>Detalles Jutiapa</h3><p class="detalle">Cliente | <a href="https://floristeria-jutiapa.com">floristeria-jutiapa.com</a></p>
         <p>Una floristería que anotaba pedidos a mano ahora tiene catálogo en línea, panel para cambiar productos y precios, y bot de pedidos. React, NestJS, Prisma y Supabase.</p>
       </article>
-      <article>
-        <div class="cab"><h3>SynQ Corporation</h3><a href="https://aiflowgt.com/">aiflowgt.com</a></div>
-        <p>Sitio con un asistente de IA que responde sobre servicios y precios a cualquier hora, con límite de uso por persona para controlar el costo. React, Hono, Cloudflare Workers y OpenAI.</p>
+      <article class="bloque"><svg aria-hidden="true"><use href="#pin"/></svg>
+        <h3>SynQ Corporation</h3><p class="detalle">Sitio con asistente de IA | <a href="https://aiflowgt.com/">aiflowgt.com</a></p>
+        <p>El asistente responde sobre servicios y precios a cualquier hora, con límite de uso por persona para controlar el costo. React, Hono, Cloudflare Workers y OpenAI.</p>
       </article>
-      <article>
-        <div class="cab"><h3>@demcybot</h3><a href="https://t.me/demcybot">t.me/demcybot</a></div>
-        <p>Asesor en Telegram que sostiene la conversación, resuelve dudas de precios y decide cuándo agendar la reunión. Cloudflare Workers, Hono y OpenAI con tool calling.</p>
+      <article class="bloque"><svg aria-hidden="true"><use href="#pin"/></svg>
+        <h3>@demcybot</h3><p class="detalle">Asesor en Telegram | <a href="https://t.me/demcybot">t.me/demcybot</a></p>
+        <p>Sostiene la conversación, resuelve dudas de precios y decide cuándo agendar la reunión. Cloudflare Workers, Hono y OpenAI con tool calling.</p>
       </article>
-      <article>
-        <div class="cab"><h3>Mundo IA</h3><a href="https://mundo-ia.davidmelgar28115.workers.dev">mundo-ia.davidmelgar28115.workers.dev</a></div>
-        <p>Videojuego 3D en el navegador, para varios jugadores, donde mascotas con IA construyen lo que pides por chat. La IA nunca ejecuta código: solo usa un lenguaje de planos propio.</p>
+      <article class="bloque"><svg aria-hidden="true"><use href="#pin"/></svg>
+        <h3>Mundo IA</h3><p class="detalle">Videojuego 3D | <a href="https://mundo-ia.davidmelgar28115.workers.dev">mundo-ia.davidmelgar28115.workers.dev</a></p>
+        <p>Se juega en el navegador, con varios jugadores, y mascotas con IA construyen lo que pides por chat. La IA nunca ejecuta código: solo usa un lenguaje de planos propio.</p>
       </article>
-    </div>
-  </section>
+    </section>
 
-  <section>
-    <h2>Estudios</h2>
-    <div class="items">
-      <div class="cab"><h3>Ingeniería en Sistemas<span>, Universidad Mariano Gálvez</span></h3><time>4.º año, en curso</time></div>
-      <div class="cab"><h3>Fullstack Developer<span>, Ingenio 360, certificado ING-2026-0493</span></h3><time>Abril de 2026</time></div>
-      <div class="cab"><h3>Bachillerato con Orientación en Computación<span>, CED</span></h3><time>2022 - 2023</time></div>
-    </div>
-  </section>
+    <section>
+      <h2>Habilidades técnicas</h2>
+      <ul class="habilidades">
+        <li><b>Lenguajes:</b> JavaScript · TypeScript · Python · Java · C#</li>
+        <li><b>Frameworks:</b> NestJS · Node.js · Hono · Express · .NET · FastAPI · React · Next.js</li>
+        <li><b>Bases de datos:</b> PostgreSQL · Supabase · SQLite · Cloudflare D1 · MongoDB · SQL&nbsp;Server</li>
+        <li><b>IA:</b> Claude Code · Codex · Claude API · OpenAI API · Ollama</li>
+        <li><b>Automatización:</b> n8n · Claude Duet · Dots de ChatGPT · Hermes Agent</li>
+        <li><b>Nube:</b> Cloudflare Workers · AWS (EC2 y Amplify) · Railway</li>
+        <li><b>Pruebas:</b> Selenium con Python · Appium con Java · Postman</li>
+        <li><b>Herramientas:</b> Jira · Git · GitHub · Docker · VS Code · Blender · Active Directory · Excel&nbsp;avanzado</li>
+      </ul>
+    </section>
 
-  <section>
-    <h2>Habilidades</h2>
-    <dl>
-      <dt>Lenguajes</dt><dd>JavaScript, TypeScript, Python, Java, C#</dd>
-      <dt>Frameworks</dt><dd>NestJS, Node.js, Hono, Express, .NET, FastAPI, React, Next.js</dd>
-      <dt>Bases de datos</dt><dd>PostgreSQL, Supabase, SQLite, Cloudflare D1, MongoDB, SQL Server</dd>
-      <dt>IA</dt><dd>Claude Code, Codex, Claude API, OpenAI API, Ollama</dd>
-      <dt>Automatización</dt><dd>n8n, Claude Duet, Dots de ChatGPT, Hermes Agent</dd>
-      <dt>Nube</dt><dd>Cloudflare Workers, AWS (EC2 y Amplify), Railway</dd>
-      <dt>Pruebas</dt><dd>Selenium con Python, Appium con Java, Postman</dd>
-      <dt>Herramientas</dt><dd>Jira, Git, GitHub, Docker, VS Code, Blender, Active Directory, Excel avanzado</dd>
-      <dt>Idiomas</dt><dd>Español nativo, inglés avanzado</dd>
-    </dl>
-  </section>
+    <section>
+      <h2>Portafolio</h2>
+      <p class="portafolio"><svg aria-hidden="true"><use href="#globo"/></svg><a href="https://portafolio.davidmelgar28115.workers.dev">portafolio.davidmelgar28115.workers.dev</a></p>
+    </section>
+  </div>
 </main>
 <div class="certificado"><img src="certificado.jpg" alt="Certificado de Fullstack Developer de Ingenio 360, otorgado a David Melgar el 6 de abril de 2026"></div>
 </body>
