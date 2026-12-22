@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 export type Calidad = "alta" | "baja" | "ninguna";
 
 let cacheWebGL: boolean | null = null;
+let porSoftware = false;
 
 /** ¿El navegador puede crear un contexto WebGL2 o WebGL? */
 export function soportaWebGL(): boolean {
@@ -21,6 +22,8 @@ export function soportaWebGL(): boolean {
       canvas.getContext("webgl") ??
       canvas.getContext("experimental-webgl");
     cacheWebGL = Boolean(ctx);
+    const gl = ctx as WebGLRenderingContext | null, info = gl?.getExtension("WEBGL_debug_renderer_info");
+    porSoftware = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(gl?.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? ""));
     // Liberar el contexto de prueba: los navegadores limitan cuántos hay vivos.
     const perder = (ctx as WebGLRenderingContext | null)?.getExtension("WEBGL_lose_context");
     perder?.loseContext();
@@ -29,6 +32,9 @@ export function soportaWebGL(): boolean {
   }
   return cacheWebGL;
 }
+
+/** ¿El 3D lo está dibujando el procesador, sin tarjeta gráfica? */
+export const sinTarjeta = () => soportaWebGL() && porSoftware;
 
 export function calcularCalidad(): Calidad {
   if (typeof window === "undefined") return "ninguna";
@@ -41,7 +47,7 @@ export function calcularCalidad(): Calidad {
 
   // Móviles y equipos flojos: se dibuja igual, pero sin bloom ni antialias
   // y con dpr 1. Prefiero la escena degradada antes que una imagen muerta.
-  if ((finoGrueso && angosto) || nucleos <= 4 || memoria <= 4) return "baja";
+  if (porSoftware || (finoGrueso && angosto) || nucleos <= 4 || memoria <= 4) return "baja";
   return "alta";
 }
 

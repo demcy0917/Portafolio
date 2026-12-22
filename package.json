@@ -11,6 +11,7 @@
     "copiloto": "wrangler dev --port 8790",
     "deploy": "npm run build && wrangler deploy",
     "planetas": "node scripts/hornear-planetas.mjs",
+    "fotos": "node scripts/fotos-planetas.mjs",
     "cv": "node scripts/cv.mjs"
   },
   "dependencies": {

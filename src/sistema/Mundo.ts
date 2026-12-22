@@ -1,8 +1,10 @@
 import * as THREE from "three";
+import { sinTarjeta } from "@/lib/device";
 import { Astro, Sol, cargarTexturas, type Texturas } from "./astros";
+import { Cielo, mulberry } from "./cielo";
 import { PLANETAS, type Id } from "./datos";
 import { Nave } from "./nave";
-import { ESTRELLA_FRAG, ESTRELLA_VERT } from "./shaders";
+import { POLVO_FRAG, POLVO_VERT } from "./shaders";
 
 const FOV = 42;
 const TAN = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
@@ -36,8 +38,10 @@ export class Mundo {
   private sol: Sol;
   private astros: Astro[];
   private nave = new Nave();
-  private cielo: THREE.Mesh;
-  private puntos: THREE.ShaderMaterial[] = [];
+  private cielo: Cielo;
+  private cinturon = new THREE.Group();
+  private polvo!: THREE.ShaderMaterial;
+  private aniso: number;
 
   private ancho = 1;
   private alto = 1;
@@ -79,7 +83,7 @@ export class Mundo {
 
   static async crear(lienzo: HTMLCanvasElement, op: { bajo: boolean; quieto: boolean }, avisos: Avisos, alCargar: (p: number) => void) {
     const render = new THREE.WebGLRenderer({ canvas: lienzo, antialias: !op.bajo, powerPreference: "high-performance" });
-    const tx = await cargarTexturas(Math.min(op.bajo ? 4 : 8, render.capabilities.getMaxAnisotropy()), alCargar);
+    const tx = await cargarTexturas(Math.min(op.bajo ? 4 : 8, render.capabilities.getMaxAnisotropy()), op.bajo, alCargar);
     return new Mundo(lienzo, render, tx, op, avisos);
   }
 
@@ -91,19 +95,18 @@ export class Mundo {
     private avisos: Avisos,
   ) {
     this.render = render;
-    render.setClearColor(0x04050a);
-    this.px = Math.min(window.devicePixelRatio || 1, op.bajo ? 1.5 : 2);
+    this.aniso = Math.min(op.bajo ? 4 : 16, render.capabilities.getMaxAnisotropy());
+    render.setClearColor(0x020308);
+    this.px = sinTarjeta() ? 0.6 : Math.min(window.devicePixelRatio || 1, op.bajo ? 1.5 : 2);
 
-    this.cielo = new THREE.Mesh(
-      new THREE.SphereGeometry(600, 40, 20),
-      new THREE.MeshBasicMaterial({ map: tx.galaxia, side: THREE.BackSide, depthWrite: false, color: 0x6c6c7c }),
-    );
-    this.sol = new Sol(tx);
+    this.cielo = new Cielo(tx, op.bajo);
+    this.cielo.agujero.fijo = sinTarjeta();
+    this.sol = new Sol(tx, op.bajo);
     this.astros = PLANETAS.map((p) => new Astro(p.id, tx, op.bajo));
     const luz = new THREE.PointLight(0xfff0d8, 3.2, 0, 0);
-    this.escena.add(this.cielo, this.sol.raiz, luz, new THREE.HemisphereLight(0x9db4d8, 0x3a2c28, 0.9), this.nave.raiz);
+    this.escena.add(this.cielo.raiz, this.cinturon, this.sol.raiz, luz, new THREE.HemisphereLight(0x9db4d8, 0x3a2c28, 0.9), this.nave.raiz);
     for (const a of this.astros) this.escena.add(a.raiz, a.orbita);
-    this.estrellas();
+    this.asteroides();
 
     this.escuchar();
     this.medir();
@@ -137,10 +140,11 @@ export class Mundo {
     this.dura = this.op.quieto ? 0.001 : THREE.MathUtils.clamp(1.5 + lejos / 60, 1.7, 2.7);
     this.k = 0;
     if (id === "jupiter") this.astro(id).pantallas?.pedir();
+    this.afinar(id);
   }
 
   /** Cuánto de la pantalla tapa la interfaz, para encuadrar en lo que queda libre. */
-  encuadrar(m: { derecha: number; abajo: number; arriba: number }) { this.margen = m; }
+  encuadrar(m: { derecha: number; abajo: number; arriba: number }) { this.margen = m; if (!this.destino) this.situarAgujero(); }
   resaltar(id: Id | null) { this.resaltado = id; }
   videoActivo(i: number) { this.astro("jupiter").pantallas?.activar(i); }
   etiqueta(id: Id, el: HTMLElement | null) {
@@ -157,12 +161,32 @@ export class Mundo {
       for (const x of Array.isArray(m.material) ? m.material : m.material ? [m.material] : []) x.dispose();
     });
     Object.values(this.tx).forEach((t) => t.dispose());
+    this.cielo.soltar(); this.sol.detalle.soltar(); for (const a of this.astros) a.detalle.soltar();
     this.render.dispose();
   }
 
   // ── Encuadres ─────────────────────────────────────────────────────────────
 
   private astro(id: Id) { return this.astros.find((a) => a.id === id)!; }
+
+  /** Pide los mapas finos del lugar que se visita y suelta los del anterior. */
+  private afinar(id: Id | null) {
+    const tope = this.op.bajo ? 2048 : this.render.capabilities.maxTextureSize >= 4096 ? 4096 : 2048;
+    for (const d of [this.sol, ...this.astros]) if ((d instanceof Sol ? "sol" : d.id) !== id) d.detalle.soltar();
+    if (id) void (id === "sol" ? this.sol : this.astro(id)).detalle.pedir(tope, this.aniso, this.render);
+  }
+
+  /** El agujero negro cuelga del cielo, en un hueco libre de la vista general según la forma de la pantalla. */
+  private situarAgujero() {
+    const p = pose(), antes = [this.yaw, this.pitch, this.zoom] as const;
+    this.yaw = this.pitch = 0; this.zoom = 1; this.calcular(null, p); [this.yaw, this.pitch, this.zoom] = antes;
+    const [x, y] = this.vertical ? [0.2, 0.185] : [0.888, 0.84], c = new THREE.PerspectiveCamera(FOV, this.ancho / this.alto, 0.1, 900);
+    c.position.copy(p.pos); c.lookAt(p.mira); c.rotateZ(p.giro); c.setViewOffset(this.ancho, this.alto, p.ox, p.oy, this.ancho, this.alto); c.updateMatrixWorld();
+    const dir = new THREE.Vector3(x * 2 - 1, 1 - y * 2, 0.5).unproject(c).sub(c.position).normalize();
+    // El tamaño se da en píxeles para que nunca compita con los planetas.
+    const lado = this.vertical ? this.ancho * 0.42 : Math.min(250, this.alto * 0.28);
+    this.cielo.agujero.colocar(dir, new THREE.Vector3(0, 1, 0).applyQuaternion(c.quaternion), THREE.MathUtils.radToDeg(2 * Math.atan((lado / this.alto) * TAN)));
+  }
 
   private calcular(id: Id | null, o: Pose) {
     const { derecha, abajo, arriba } = this.margen;
@@ -270,8 +294,8 @@ export class Mundo {
     // De visita en un planeta cercano, el resplandor del sol no debe velar la vista.
     this.halo += ((this.destino && this.destino !== "sol" ? paso(c.position.length(), 18, 60) : 1) - this.halo) * Math.min(1, dt * 3);
     this.sol.actualizar(t, c, this.halo);
-    this.cielo.position.copy(c.position);
-    for (const m of this.puntos) m.uniforms.uTiempo.value = t;
+    this.cinturon.rotation.y = t * 0.006;
+    this.cielo.actualizar(t, dt, c, this.render, this.op.quieto);
     this.render.render(this.escena, c);
     this.moverEtiquetas(dt);
   };
@@ -348,33 +372,43 @@ export class Mundo {
 
   /** Si la computadora no da, se baja la resolución hasta que el movimiento sea fluido. */
   private cuidarFluidez(ms: number) {
-    if (ms > 400) return;
+    if (ms > 1500) return;
     const m = this.medida;
     m.n++; m.ms += ms;
-    if (m.n < 45) return;
-    const prom = m.ms / m.n;
+    if (m.n < 45 && m.ms < 2200) return;
+    const prom = m.ms / m.n, minimo = prom > 60 ? 0.45 : 0.6;
     m.n = m.ms = 0;
-    if (prom > 25 && this.px > 0.6) { this.px = Math.max(0.6, this.px * (prom > 45 ? 0.65 : 0.82)); this.medir(); }
+    // Con menos de 20 cuadros por segundo se apaga también lo que se mueve solo de adorno.
+    if (prom > 50) this.cielo.agujero.fijo = true;
+    if (prom > 25 && this.px > minimo) { this.px = Math.max(minimo, this.px * (prom > 45 ? 0.6 : 0.82)); this.medir(); }
   }
 
   // ── Entorno y controles ───────────────────────────────────────────────────
 
-  private estrellas() {
-    const azar = mulberry(7);
-    const nube = (n: number, lejos: number, sitio: (i: number, o: THREE.Vector3) => void, tono: () => THREE.Color, tam: () => number, alfa: number, conCielo: boolean) => {
-      const p = new Float32Array(n * 3), c = new Float32Array(n * 3), s = new Float32Array(n);
-      for (let i = 0; i < n; i++) { sitio(i, vA); vA.toArray(p, i * 3); tono().toArray(c, i * 3); s[i] = tam(); }
-      const g = new THREE.BufferGeometry();
-      g.setAttribute("position", new THREE.BufferAttribute(p, 3)); g.setAttribute("color", new THREE.BufferAttribute(c, 3)); g.setAttribute("tam", new THREE.BufferAttribute(s, 1));
-      const m = new THREE.ShaderMaterial({ vertexShader: ESTRELLA_VERT, fragmentShader: ESTRELLA_FRAG, transparent: true, depthWrite: false, blending: conCielo ? THREE.AdditiveBlending : THREE.NormalBlending, uniforms: { uPx: { value: 1 }, uTiempo: { value: 0 }, uLejos: { value: lejos }, uAlfa: { value: alfa } } });
-      const o = new THREE.Points(g, m); o.frustumCulled = false;
-      (conCielo ? this.cielo : this.escena).add(o); this.puntos.push(m);
-    };
-    const tonos = [0xffffff, 0xcfe0ff, 0xfff1d8, 0xffd9b0, 0xa9c6ff].map((x) => new THREE.Color(x));
-    nube(this.op.bajo ? 1600 : 3600, 0, (_, o) => { const y = azar() * 2 - 1, a = azar() * TAU, r = Math.sqrt(1 - y * y); o.set(Math.cos(a) * r, y, Math.sin(a) * r).multiplyScalar(560); }, () => tonos[(azar() * 5) | 0], () => 1.1 + azar() ** 7 * 3.4, 1, true);
-    // Cinturón de asteroides, entre Marte y Júpiter.
-    const a = this.astros[3].cfg.orbita, b = this.astros[4].cfg.orbita, medio = (a + b) / 2;
-    nube(this.op.bajo ? 450 : 1000, 70, (_, o) => { const g = azar() * TAU, r = medio + (azar() + azar() - 1) * 2.1; o.set(Math.cos(g) * r, (azar() - 0.5) * 0.9, Math.sin(g) * r); }, () => new THREE.Color().setHSL(0.08, 0.16, 0.3 + azar() * 0.25), () => 1 + azar() * 1.3, 0.75, false);
+  /** Cinturón de asteroides, entre Marte y Júpiter: rocas de verdad y, entre ellas, polvo. */
+  private asteroides() {
+    const azar = mulberry(7), a = this.astros[3].cfg.orbita, b = this.astros[4].cfg.orbita, medio = (a + b) / 2, col = new THREE.Color();
+    const sitio = (o: THREE.Vector3) => { const g = azar() * TAU, r = medio + (azar() + azar() + azar() - 1.5) * 2; return o.set(Math.cos(g) * r, (azar() + azar() - 1) * 0.55, Math.sin(g) * r); };
+    const n = this.op.bajo ? 900 : 3200, p = new Float32Array(n * 3), c = new Float32Array(n * 3), s = new Float32Array(n);
+    for (let i = 0; i < n; i++) { sitio(vA).toArray(p, i * 3); col.setHSL(0.07 + azar() * 0.03, 0.14, 0.24 + azar() * 0.26).toArray(c, i * 3); s[i] = 0.4 + azar() ** 3 * 1.3; }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(p, 3)); g.setAttribute("color", new THREE.BufferAttribute(c, 3)); g.setAttribute("tam", new THREE.BufferAttribute(s, 1));
+    this.polvo = new THREE.ShaderMaterial({ vertexShader: POLVO_VERT, fragmentShader: POLVO_FRAG, transparent: true, depthWrite: false, uniforms: { uPx: { value: 1 } } });
+    this.cinturon.add(new THREE.Points(g, this.polvo));
+
+    const roca = new THREE.IcosahedronGeometry(1, 2), v = roca.attributes.position, bulto = new Map<string, number>();
+    for (let i = 0; i < v.count; i++) {
+      vA.fromBufferAttribute(v, i); const k = vA.toArray().map((x) => x.toFixed(3)).join();
+      if (!bulto.has(k)) bulto.set(k, 0.86 + 0.16 * Math.sin(vA.x * 3.1 + 1) * Math.sin(vA.y * 2.7) + 0.1 * Math.sin(vA.z * 5.3 + vA.x * 4) + azar() * 0.07);
+      vA.multiplyScalar(bulto.get(k)!); v.setXYZ(i, vA.x, vA.y, vA.z);
+    }
+    roca.computeVertexNormals();
+    const m = this.op.bajo ? 70 : 420, malla = new THREE.InstancedMesh(roca, new THREE.MeshLambertMaterial({ color: 0xffffff }), m), giro = new THREE.Quaternion(), mat = new THREE.Matrix4();
+    for (let i = 0; i < m; i++) {
+      const t = 0.022 + azar() ** 4 * 0.11;
+      giro.set(azar() - 0.5, azar() - 0.5, azar() - 0.5, azar() - 0.5).normalize();
+      malla.setMatrixAt(i, mat.compose(sitio(vA), giro, vB.set(t, t * (0.6 + azar() * 0.4), t * (0.55 + azar() * 0.45)))); malla.setColorAt(i, col.setHSL(0.06 + azar() * 0.03, 0.12, 0.2 + azar() * 0.16));
+    }
+    malla.frustumCulled = false; this.cinturon.add(malla);
   }
 
   private medir = () => {
@@ -383,8 +417,9 @@ export class Mundo {
     this.render.setPixelRatio(this.px); this.render.setSize(w, h, false);
     this.camara.aspect = w / h; this.camara.updateProjectionMatrix();
     for (const a of this.astros) a.acercar(this.vertical ? 0.6 : 0.86);
-    this.puntos[1]?.uniforms && (this.escena.children.find((o) => o instanceof THREE.Points)!.scale.setScalar(this.vertical ? 0.72 : 0.91));
-    for (const m of this.puntos) m.uniforms.uPx.value = this.px;
+    this.cinturon.scale.setScalar(this.vertical ? 0.72 : 0.91);
+    this.polvo.uniforms.uPx.value = this.px; this.cielo.medir(this.px);
+    if (!this.destino) this.situarAgujero();
     for (const e of this.etiquetas.values()) { e.w = e.el.offsetWidth; e.h = e.el.offsetHeight; e.y = NaN; }
   };
 
@@ -445,10 +480,6 @@ export class Mundo {
     }
     return mejor && { id: mejor };
   }
-}
-
-function mulberry(a: number) {
-  return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 
 const vA = new THREE.Vector3(), vB = new THREE.Vector3(), vC = new THREE.Vector3(), vNave = new THREE.Vector3();
