@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Contactame } from "./Contactame";
 import { DAVID, PLANETAS } from "./datos";
 import { Bitacora, Enlace, Previa, SobreDavid, colores } from "./Panel";
 
@@ -10,6 +11,7 @@ export function Lista({ sin3d = false }: { sin3d?: boolean }) {
       <header>
         <h1>Portafolio de {DAVID.nombre}</h1>
         {sin3d ? <p>Tu navegador no pudo abrir el sistema solar en 3D. Aquí está todo el contenido.</p> : <a className="lista-volver" href="#">Volver al sistema solar</a>}
+        <div><Contactame className="boton" /></div>
       </header>
       <section className="lista-david" style={colores({ papel: "#ffe7b3", tinta: "#3b1a02", acento: "#a83c08" })}>
         <h2>{DAVID.titulo}</h2>

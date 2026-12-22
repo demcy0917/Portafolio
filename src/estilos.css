@@ -30,7 +30,24 @@
   .cabecera > a { font-size: 1.1rem; }
   .cabecera nav { display: flex; align-items: center; gap: 1.4rem; }
   @media (hover: hover) { .cabecera nav a:hover, .cabecera > a:hover { text-decoration: underline; text-underline-offset: 0.3em; } }
-  .cabecera .cabecera-contacto { padding: 0.5rem 1.1rem; border-radius: 99px; background: var(--claro); color: #1c1206; }
+  .cabecera .cabecera-contacto { pointer-events: auto; padding: 0.5rem 1.1rem; border-radius: 99px; background: var(--claro); color: #1c1206; font-weight: 600; cursor: pointer; }
+
+  /* ── Contáctame ────────────────────────────────────────────────── */
+  .contactame { width: min(28rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); margin: auto; padding: 0; overflow-y: auto; border: 0; border-radius: 1.4rem; background: var(--claro); color: #1c1206; }
+  .contactame::backdrop { background: #05060cb3; }
+  .contactame > div { padding: 1.3rem 1.4rem 1.2rem; }
+  .contactame header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .contactame h2 { font-size: 1.9rem; font-weight: 700; }
+  .contactame button { flex: none; padding: 0.6rem 0.2rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.28em; cursor: pointer; }
+  .contactame ul { margin-top: 0.6rem; }
+  .contactame li { display: flex; align-items: center; gap: 0.8rem; border-top: 1px solid #1c120626; }
+  .contactame li a { display: flex; flex: 1; align-items: center; gap: 1rem; min-width: 0; padding: 0.75rem 0; }
+  .contactame li a:hover strong { text-decoration: underline; text-underline-offset: 0.2em; }
+  .contactame svg { flex: none; }
+  .contactame span { min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
+  .contactame strong { display: block; font-size: 1.08rem; font-weight: 680; }
+  .contactame :focus-visible { outline-color: #a83c08; }
+  .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
   .esquina { position: absolute; z-index: 1; left: 1.5rem; bottom: max(1.4rem, env(safe-area-inset-bottom)); width: min(25rem, 30vw); pointer-events: none; }
   .portada { transition: opacity 0.5s ease, translate 0.6s var(--sale); }
@@ -129,6 +146,7 @@
   .lista header h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); }
   .lista header p { margin-top: 1rem; max-width: 38rem; }
   .lista-volver { display: inline-block; margin-top: 0.7rem; padding: 0.4rem 0; text-decoration: underline; text-underline-offset: 0.28em; }
+  .lista header .boton { background: var(--claro); color: #1c1206; cursor: pointer; }
   .lista > h2 { margin-top: 3.2rem; font-size: clamp(1.8rem, 4vw, 2.4rem); }
   .lista > ol { display: grid; gap: 1rem; margin-top: 1.3rem; }
   .lista li[style] { display: grid; grid-template: "titulo previa" auto "texto previa" 1fr / 1fr 25.3rem; gap: 0.9rem 2rem; padding: 1.8rem; border-radius: 1.4rem; background: var(--papel); color: var(--tinta); }
@@ -169,6 +187,9 @@
     .solo-ancho { display: none; }
     .solo-angosto { display: inline; }
     .cabecera { padding-inline: 1.1rem; }
+    .contactame > div { padding-inline: 1.1rem; }
+    .contactame li, .contactame li a { gap: 0.6rem; }
+    .contactame span { font-size: 0.94rem; }
     .cabecera nav { gap: 1rem; }
     .esquina { left: 1.1rem; right: 1.1rem; width: auto; }
     .portada p { margin-top: 0.5rem; font-size: 1rem; }
@@ -201,7 +222,7 @@
 
   /* Celulares angostos: que el nombre y los tres enlaces quepan en una línea. */
   @media (max-width: 374px) {
-    .cabecera a, .cabecera > a { font-size: 0.95rem; white-space: nowrap; }
+    .cabecera a, .cabecera > a, .cabecera .cabecera-contacto { font-size: 0.9rem; white-space: nowrap; }
     .cabecera nav { gap: 0.6rem; }
     .cabecera .cabecera-contacto { padding-inline: 0.75rem; }
   }

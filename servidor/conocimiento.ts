@@ -12,7 +12,7 @@ En el panel: las flechas de arriba van al lugar anterior o al siguiente, y "Ver 
 En Júpiter: cada pantalla que gira es un video. Toca una o elígela en la lista del panel.
 Sin 3D: "Ver como lista", arriba a la derecha ("Lista" en el celular), muestra todo en una página normal. Sirve si el equipo va lento.
 CV: el enlace "CV", arriba a la derecha, o el botón "CV" en el perfil de David, al tocar el sol. Se lee ahí mismo en la página, y arriba está el botón "Descargar CV" para bajar el PDF.
-Contacto: el botón "Escríbeme", arriba a la derecha, abre el WhatsApp de David.
+Contacto: el botón "Contáctame", arriba a la derecha, abre una ventana con el número de David, su WhatsApp, su correo, su LinkedIn, su GitHub y su Instagram. Desde ahí se le escribe o se le llama.
 Este chat: escribes lo que buscas y la nave te lleva. En el celular se esconde mientras hay un panel abierto y vuelve con "Ver todo el sistema".
 Privacidad: el sitio no guarda lo que se escribe en este chat, solo cuenta cuántas preguntas hace cada conexión al día.
 Hecho con React, TypeScript, three.js y Cloudflare, con ayuda de Claude Code. El copiloto funciona con la IA de Cloudflare.`;

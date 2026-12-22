@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Contactame } from "./Contactame";
 import { Copiloto, type Respuesta } from "./Copiloto";
-import { PLANETAS, VIDEOS, WHATSAPP, type Id } from "./datos";
+import { PLANETAS, VIDEOS, type Id } from "./datos";
 import type { Mundo } from "./Mundo";
 import { Panel, cortoDe, vecino } from "./Panel";
 
@@ -79,7 +80,7 @@ export default function Sistema({ destino, bajo, quieto, alFallar }: Props) {
 
   useEffect(() => {
     const tecla = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement).closest("video, input, textarea")) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement).closest("video, input, textarea, dialog")) return;
       const d = destinoRef.current;
       if (e.key === "Escape" && d) location.hash = "";
       if (e.key === "ArrowRight") location.hash = d ? vecino(d, 1) : "mercurio";
@@ -106,7 +107,7 @@ export default function Sistema({ destino, bajo, quieto, alFallar }: Props) {
         <nav aria-label="Principal">
           <a href="#cv">CV</a>
           <a href="#lista" aria-label="Ver como lista"><span className="solo-ancho">Ver como lista</span><span className="solo-angosto">Lista</span></a>
-          <a className="cabecera-contacto" href={WHATSAPP} target="_blank" rel="noreferrer">Escríbeme</a>
+          <Contactame className="cabecera-contacto" />
         </nav>
       </header>
 

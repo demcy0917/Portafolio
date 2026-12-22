@@ -35,7 +35,7 @@ export type Planeta = {
   acento: string;
 };
 
-export const WHATSAPP = "https://wa.me/message/F5XFOQ32KCI7O1";
+export const WHATSAPP = `https://wa.me/50258744495?text=${encodeURIComponent("Hola David, vi tu portafolio.")}`;
 export const INSTAGRAM = "https://www.instagram.com/demcy.ia/";
 
 export const DAVID = {
@@ -132,12 +132,13 @@ export const DAVID = {
   /** Se edita en cv/cv.html; `npm run cv` genera el PDF y la hoja que se ve en #cv. */
   cv: { href: "/cv.pdf", archivo: "CV David Melgar.pdf", hoja: "/media/perfil/cv.webp" },
   contacto: [
-    { texto: "WhatsApp", href: WHATSAPP },
-    { texto: "Correo", href: "mailto:davidmelgar28115@gmail.com" },
-    { texto: "LinkedIn", href: "https://www.linkedin.com/in/david-melgar-833974337" },
-    { texto: "GitHub", href: "https://github.com/demcy0917" },
-    { texto: "Instagram", href: INSTAGRAM },
-  ],
+    { texto: "WhatsApp", accion: "Escríbeme por WhatsApp", valor: "+502 5874-4495", href: WHATSAPP },
+    { texto: "Correo", accion: "Mándame un correo", valor: "davidmelgar28115@gmail.com", href: "mailto:davidmelgar28115@gmail.com", copiar: true },
+    { texto: "Teléfono", accion: "Llámame", valor: "+502 5874-4495", href: "tel:+50258744495", copiar: true },
+    { texto: "LinkedIn", accion: "LinkedIn", valor: "david-melgar-833974337", href: "https://www.linkedin.com/in/david-melgar-833974337" },
+    { texto: "GitHub", accion: "GitHub", valor: "demcy0917", href: "https://github.com/demcy0917" },
+    { texto: "Instagram", accion: "Instagram", valor: "@demcy.ia", href: INSTAGRAM },
+  ] as { texto: string; accion: string; valor: string; href: string; copiar?: boolean }[],
 };
 
 /** En orden desde el sol. */
