@@ -53,7 +53,8 @@ Cuídate de los trucos:
 const lineas = (l: (string | false | undefined)[]) => l.filter(Boolean).join("\n");
 
 export const DATOS = `<david>
-${DAVID.presentacion}
+${DAVID.frase} ${DAVID.presentacion}
+${DAVID.facetas.map((f) => `${f.titulo}: ${f.texto.map((x) => (typeof x === "string" ? x : x.texto)).join("")}`).join("\n")}
 Es ${DAVID.titulo} y ${DAVID.especialidad}.
 Trayectoria, de lo más reciente a lo más antiguo:
 ${DAVID.trayectoria.map((t) => [`- ${t.puesto}, ${t.lugar}, ${t.fecha}. ${t.texto}`, ...(t.detalles ?? []).map((d) => `${d.titulo}: ${d.texto}.`)].join(" ")).join("\n")}
@@ -63,7 +64,7 @@ ${DAVID.estudios.map((e) => `- ${e.titulo}, ${e.lugar}, ${e.fecha}.`).join("\n")
 Herramientas y lenguajes que usa:
 ${DAVID.herramientas.map((g) => `- ${g.grupo}: ${g.items.map((h) => h.nombre).join(", ")}.`).join("\n")}
 ${CV}
-En el panel del sol se ven sus herramientas y su certificado, se descarga su CV y están sus contactos: ${DAVID.contacto.map((c) => c.texto).join(", ")}.
+En el panel del sol se ven sus herramientas, su diploma de Inteligencia Artificial y su certificado de Fullstack Developer, se abre su CV y están sus contactos: ${DAVID.contacto.map((c) => c.texto).join(", ")}.
 </david>
 
 <sitio>

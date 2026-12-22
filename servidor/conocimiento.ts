@@ -11,7 +11,7 @@ El sol abre el perfil de David.
 En el panel: las flechas de arriba van al lugar anterior o al siguiente, y "Ver todo el sistema" regresa.
 En Júpiter: cada pantalla que gira es un video. Toca una o elígela en la lista del panel.
 Sin 3D: "Ver como lista", arriba a la derecha ("Lista" en el celular), muestra todo en una página normal. Sirve si el equipo va lento.
-CV en PDF: "Descargar CV", arriba a la derecha ("CV" en el celular), o el botón "Descargar mi CV" en el perfil de David, al tocar el sol.
+CV: el enlace "CV", arriba a la derecha, o el botón "CV" en el perfil de David, al tocar el sol. Se lee ahí mismo en la página, y arriba está el botón "Descargar CV" para bajar el PDF.
 Contacto: el botón "Escríbeme", arriba a la derecha, abre el WhatsApp de David.
 Este chat: escribes lo que buscas y la nave te lleva. En el celular se esconde mientras hay un panel abierto y vuelve con "Ver todo el sistema".
 Privacidad: el sitio no guarda lo que se escribe en este chat, solo cuenta cuántas preguntas hace cada conexión al día.

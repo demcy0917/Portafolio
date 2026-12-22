@@ -1,0 +1,62 @@
+{
+  "ancho": 794,
+  "alto": 1123,
+  "enlaces": [
+    {
+      "href": "https://www.linkedin.com/in/david-melgar-833974337",
+      "texto": "linkedin.com/in/david-melgar-833974337",
+      "x": 6.64,
+      "y": 46.52,
+      "w": 26.01,
+      "h": 1.33
+    },
+    {
+      "href": "https://github.com/demcy0917",
+      "texto": "github.com/demcy0917",
+      "x": 6.64,
+      "y": 50.17,
+      "w": 14.93,
+      "h": 1.33
+    },
+    {
+      "href": "https://floristeria-jutiapa.com/",
+      "texto": "floristeria-jutiapa.com",
+      "x": 50.04,
+      "y": 38.29,
+      "w": 13.72,
+      "h": 1.07
+    },
+    {
+      "href": "https://aiflowgt.com/",
+      "texto": "aiflowgt.com",
+      "x": 60.98,
+      "y": 46.58,
+      "w": 8.03,
+      "h": 1.07
+    },
+    {
+      "href": "https://t.me/demcybot",
+      "texto": "t.me/demcybot",
+      "x": 58.41,
+      "y": 54.87,
+      "w": 9.47,
+      "h": 1.07
+    },
+    {
+      "href": "https://mundo-ia.davidmelgar28115.workers.dev/",
+      "texto": "mundo-ia.davidmelgar28115.workers.dev",
+      "x": 54.99,
+      "y": 61.73,
+      "w": 26.38,
+      "h": 1.07
+    },
+    {
+      "href": "https://portafolio.davidmelgar28115.workers.dev/",
+      "texto": "portafolio.davidmelgar28115.workers.dev",
+      "x": 44.7,
+      "y": 93.42,
+      "w": 26.3,
+      "h": 1.43
+    }
+  ]
+}

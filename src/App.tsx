@@ -1,6 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { calcularCalidad, usePrefiereQuieto } from "@/lib/device";
 import { PLANETAS, type Id } from "@/sistema/datos";
+import { Cv } from "@/sistema/Cv";
 import { Lista } from "@/sistema/Lista";
 import Sistema from "@/sistema/Sistema";
 
@@ -27,6 +28,7 @@ export default function App() {
   const alFallar = useCallback(() => setFallo(true), []);
 
   if (ruta === "perfume") return <Suspense fallback={<div className="perfume" />}><Perfume /></Suspense>;
+  if (ruta === "cv") return <Cv />;
   if (ruta === "lista" || calidad === "ninguna" || fallo) return <Lista sin3d={ruta !== "lista"} />;
   return <Sistema destino={LUGARES.has(ruta) ? (ruta as Id) : null} bajo={calidad === "baja"} quieto={quieto} alFallar={alFallar} />;
 }

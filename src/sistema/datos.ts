@@ -42,8 +42,21 @@ export const DAVID = {
   nombre: "David Melgar",
   titulo: "Full Stack Developer",
   especialidad: "AI Engineer",
-  presentacion:
-    "Construyo sitios, bots y videos con ayuda de la inteligencia artificial, y trabajo como analista QA en un banco.",
+  frase: "Arquitecto y orquestador de sistemas harness de IA.",
+  presentacion: "Construyo lo que rodea a la inteligencia artificial para que trabaje de verdad: qué herramientas usa, qué pasos sigue y cuándo se detiene. También programo sus guardrails, las reglas que la mantienen dentro de su tarea.",
+  /** Los pedazos con `a` llevan al planeta de ese proyecto. */
+  facetas: [
+    { titulo: "Por mi cuenta", texto: [
+      "Soy experto en automatizaciones. Creo soluciones para empresas y negocios que automatizan procesos como ",
+      { texto: "atender clientes", a: "saturno" },
+      ", ",
+      { texto: "recibir pedidos", a: "tierra" },
+      " y ",
+      { texto: "agendar reuniones", a: "urano" },
+      ".",
+    ] },
+    { titulo: "En el banco", texto: ["Soy analista QA. Automatizo las pruebas de la web y de la app móvil, y también hago pruebas manuales."] },
+  ] as { titulo: string; texto: (string | { texto: string; a: Planeta["id"] })[] }[],
   /** De lo más reciente a lo más antiguo. */
   trayectoria: [
     { puesto: "Analista QA", lugar: "Banco BI", fecha: "Actualidad", texto: "Pruebas manuales y pruebas automatizadas, tanto web como en la app móvil. Trabajo en equipo.",
@@ -52,17 +65,18 @@ export const DAVID = {
         { titulo: "Automatización web", texto: "Selenium con Python" },
         { titulo: "Automatización móvil", texto: "Appium con Java" },
       ] },
-    { puesto: "AI Engineer", lugar: "Por mi cuenta", fecha: "Desde 2025", texto: "Bots, asistentes y automatizaciones con inteligencia artificial, para negocios y proyectos propios. También creo contenido digital con IA y Blender." },
+    { puesto: "AI Engineer", lugar: "Por mi cuenta", fecha: "Desde 2025", texto: "Diseño agentes y automatizaciones para negocios y proyectos propios: atienden clientes, reciben pedidos, agendan reuniones y producen contenido digital con Blender, del guion a la última toma." },
     { puesto: "Soporte técnico", lugar: "ASEC - IGER", fecha: "2026", texto: "Servidores, usuarios y permisos, seguridad, equipos y bases de datos internas." },
   ] as { puesto: string; lugar: string; fecha: string; texto: string; detalles?: { titulo: string; texto: string }[] }[],
   estudios: [
     { titulo: "Ingeniería en Sistemas", lugar: "Universidad Mariano Gálvez", fecha: "4.º año" },
     { titulo: "Fullstack Developer", lugar: "Ingenio 360, certificado ING-2026-0493", fecha: "Abril de 2026" },
+    { titulo: "Inteligencia Artificial", lugar: "Universidad Bi, Corporación Bi", fecha: "Octubre de 2026" },
   ],
-  certificado: {
-    imagen: "/media/perfil/certificado-fullstack.webp",
-    alt: "Certificado de Fullstack Developer de Ingenio 360, otorgado a David Melgar el 6 de abril de 2026",
-  },
+  certificados: [
+    { imagen: "/media/perfil/certificado-fullstack.webp", alt: "Certificado de Fullstack Developer de Ingenio 360, otorgado a David Melgar el 6 de abril de 2026" },
+    { imagen: "/media/perfil/diploma-ia.webp", alt: "Diploma del programa Inteligencia Artificial de la Universidad Bi, de Corporación Bi, otorgado a David Melgar el 16 de octubre de 2026" },
+  ],
   /** `icono` es el archivo de public/iconos. Son los logos oficiales, tomados de devicon, lobe-icons, simple-icons y las páginas de cada marca. */
   herramientas: [
     { grupo: "Agentes de IA", items: [
@@ -115,8 +129,8 @@ export const DAVID = {
     ] },
   ],
   foto: "/media/perfil/retrato.webp",
-  /** Se edita en cv/cv.html y se genera con `npm run cv`. */
-  cv: { href: "/cv.pdf", archivo: "CV David Melgar.pdf" },
+  /** Se edita en cv/cv.html; `npm run cv` genera el PDF y la hoja que se ve en #cv. */
+  cv: { href: "/cv.pdf", archivo: "CV David Melgar.pdf", hoja: "/media/perfil/cv.webp" },
   contacto: [
     { texto: "WhatsApp", href: WHATSAPP },
     { texto: "Correo", href: "mailto:davidmelgar28115@gmail.com" },

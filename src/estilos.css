@@ -97,6 +97,12 @@
   .quien { display: flex; align-items: center; gap: 1.1rem; margin-top: 1rem; font-size: 1.1rem; }
   .quien strong { display: block; font-size: 1.4rem; font-weight: 680; line-height: 1.2; }
   .retrato { flex: none; width: 7rem; height: 7rem; border-radius: 50%; object-fit: cover; }
+  .frase { margin-top: 1.2rem; font-size: 1.65rem; font-weight: 680; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+  .faceta { margin-top: 1.15rem; }
+  .faceta h3 { font-size: 1.1rem; font-weight: 680; }
+  .faceta .panel-resumen { margin-top: 0.2rem; }
+  .panel-resumen a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--acento) 60%, transparent); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+  .panel-resumen a:hover { color: var(--acento); text-decoration-color: currentColor; }
   .contacto { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; margin-top: 0.9rem; }
   .trayectoria { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid color-mix(in srgb, var(--tinta) 20%, transparent); }
   .trayectoria h3 { font-size: 1.3rem; }
@@ -138,6 +144,21 @@
   .lista .bitacora { margin-top: 1.1rem; padding-top: 1rem; }
   .lista-david { margin-top: 2.5rem; padding: 1.8rem; border-radius: 1.4rem; background: var(--papel); color: var(--tinta); }
 
+  .lista li[id] { scroll-margin-top: 1rem; }
+
+  /* ── CV ────────────────────────────────────────────────────────── */
+  .cv { max-width: 58rem; margin: 0 auto; padding: 0 1.1rem 4rem; }
+  .cv header { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding: max(1rem, env(safe-area-inset-top)) 0 1rem; background: var(--noche); }
+  .cv h1 { font-size: 1.6rem; }
+  .cv header > a:first-child { justify-self: start; padding: 0.5rem 0; font-weight: 600; text-decoration: underline; text-underline-offset: 0.28em; }
+  .cv .boton { justify-self: end; margin: 0; background: var(--claro); color: #1c1206; white-space: nowrap; }
+  .cv-hoja { position: relative; margin-top: 0.5rem; }
+  .cv img { display: block; width: 100%; height: auto; border-radius: 0.4rem; background: #fff; }
+  .cv-hoja > a { position: absolute; border-radius: 3px; }
+  .cv-hoja > a:first-child { position: static; display: block; }
+  .cv-hoja > a:not(:first-child):hover { background: #1a5fd026; }
+  .cv-pista { display: none; margin-bottom: 0.9rem; color: #cfc8ba; }
+
   /* ── Historia del perfume ──────────────────────────────────────── */
   .perfume { min-height: 100dvh; background: #f4f0e4; color: #36351f; font-family: "Poppins", system-ui, sans-serif; }
   .perfume .fuente-perfume { font-family: "Cormorant Garamond", Georgia, serif; line-height: 1; letter-spacing: 0; }
@@ -170,6 +191,12 @@
     .lista-titulo img { width: 4.5rem; height: 4.5rem; }
     .lista-titulo h3, .lista-previa .corto h3 { font-size: 1.55rem; }
     .lista .videos ul { max-height: 17.5rem; }
+    .frase { font-size: 1.45rem; }
+    .cv header { grid-template-columns: 1fr auto; }
+    .cv h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    /* Los enlaces quedan muy chicos para el dedo: toda la hoja abre el PDF, donde sí se pueden tocar. */
+    .cv-hoja > a:not(:first-child) { display: none; }
+    .cv-pista { display: block; }
   }
 
   /* Celulares angostos: que el nombre y los tres enlaces quepan en una línea. */

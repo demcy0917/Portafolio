@@ -156,15 +156,27 @@ function Videos({ activo, video, alVideo }: { activo: boolean; video: number; al
   );
 }
 
-export function SobreDavid() {
+/** `alIr` lo usa la lista, que baja hasta el proyecto en vez de viajar en 3D. */
+export function SobreDavid({ alIr }: { alIr?: (id: Planeta["id"]) => void }) {
   return (
     <>
       <div className="quien">
         <img className="retrato" src={DAVID.foto} alt="" width="112" height="112" />
         <p><strong>{DAVID.nombre}</strong>{DAVID.especialidad}</p>
       </div>
+      <p className="frase">{DAVID.frase}</p>
       <p className="panel-resumen">{DAVID.presentacion}</p>
-      <a className="boton" href={DAVID.cv.href} download={DAVID.cv.archivo}>Descargar mi CV</a>
+      {DAVID.facetas.map((f) => (
+        <div className="faceta" key={f.titulo}>
+          <h3>{f.titulo}</h3>
+          <p className="panel-resumen">
+            {f.texto.map((x) => typeof x === "string" ? x : (
+              <a key={x.a} href={`#${x.a}`} onClick={alIr && ((e) => { e.preventDefault(); alIr(x.a); })}>{x.texto}</a>
+            ))}
+          </p>
+        </div>
+      ))}
+      <a className="boton" href="#cv">CV</a>
       <ul className="contacto">
         {DAVID.contacto.map((c) => (
           <li key={c.texto}><a href={c.href} {...(c.href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}>{c.texto}</a></li>
@@ -193,9 +205,11 @@ export function SobreDavid() {
             </li>
           ))}
         </ol>
-        <a className="certificado" href={DAVID.certificado.imagen} target="_blank" rel="noreferrer">
-          <img className="panel-imagen" src={DAVID.certificado.imagen} alt={`${DAVID.certificado.alt}. Ver en grande`} width="1600" height="1131" loading="lazy" />
-        </a>
+        {DAVID.certificados.map((c) => (
+          <a className="certificado" key={c.imagen} href={c.imagen} target="_blank" rel="noreferrer">
+            <img className="panel-imagen" src={c.imagen} alt={`${c.alt}. Ver en grande`} width="1600" height="1132" loading="lazy" />
+          </a>
+        ))}
       </section>
       <section className="trayectoria">
         <h3>Herramientas y lenguajes</h3>
