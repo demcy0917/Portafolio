@@ -65,7 +65,7 @@ export const DAVID = {
         { titulo: "Automatización web", texto: "Selenium con Python" },
         { titulo: "Automatización móvil", texto: "Appium con Java" },
       ] },
-    { puesto: "AI Engineer", lugar: "Por mi cuenta", fecha: "Desde 2025", texto: "Diseño agentes y automatizaciones para negocios y proyectos propios: atienden clientes, reciben pedidos, agendan reuniones y producen contenido digital con Blender, del guion a la última toma." },
+    { puesto: "AI Engineer", lugar: "Por mi cuenta", fecha: "Desde 2025", texto: "Diseño agentes y automatizaciones para negocios y proyectos propios: atienden clientes, reciben pedidos, agendan reuniones y producen contenido digital con Blender, del guion a la última toma. También hago automatizaciones y pruebas web con Playwright." },
     { puesto: "Soporte técnico", lugar: "ASEC - IGER", fecha: "2026", texto: "Servidores, usuarios y permisos, seguridad, equipos y bases de datos internas." },
   ] as { puesto: string; lugar: string; fecha: string; texto: string; detalles?: { titulo: string; texto: string }[] }[],
   estudios: [
@@ -109,6 +109,7 @@ export const DAVID = {
     { grupo: "Pruebas automatizadas", items: [
       { nombre: "Selenium", icono: "selenium.svg" },
       { nombre: "Appium", icono: "appium.svg" },
+      { nombre: "Playwright", icono: "playwright.svg" },
     ] },
     { grupo: "Automatizaciones", items: [
       { nombre: "n8n", icono: "n8n.svg" },
